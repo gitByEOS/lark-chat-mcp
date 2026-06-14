@@ -1,8 +1,8 @@
 # lark-chat-mcp
 
-飞书 ↔ Cursor **单会话**远程聊天（v0.1.0）
+飞书 ↔ Cursor / Claude **单会话**远程聊天（v0.1.0）
 
-你在飞书发消息，本机 Cursor Agent 通过 MCP 收到并流式回复——**单群、单进程、零配置**。
+你在飞书发消息，本机 Agent 通过 MCP 收到并流式回复——**单群、单进程、零配置**。
 
 ## 能做什么
 
@@ -23,16 +23,45 @@
 
 ## 安装
 
+### npm（推荐）
+
+以 Claude Code 为例：
+
 ```bash
-git clone <仓库> lark-chat-mcp
+# 当前项目
+claude mcp add lark-chat-mcp -- npx -y @eos./lark-chat-mcp
+
+# 全局
+claude mcp add lark-chat-mcp -s user -- npx -y @eos./lark-chat-mcp
+
+claude mcp list
+```
+
+Cursor / Claude Desktop 配置：
+
+```json
+{
+  "mcpServers": {
+    "lark-chat-mcp": {
+      "command": "npx",
+      "args": ["-y", "@eos./lark-chat-mcp"]
+    }
+  }
+}
+```
+
+重载 MCP 后 **新开 Agent 会话**，应看到 **4 个工具**。
+
+### 源码开发
+
+```bash
+git clone https://github.com/gitByEOS/lark-chat-mcp
 cd lark-chat-mcp
 npm install
 npm test    # 期望全部通过
 ```
 
-## 配置 MCP
-
-`args` 必须用 **server.mjs 的绝对路径**（与 Cursor 打开哪个工作区无关）：
+本地调试时 `args` 用 **server.mjs 绝对路径**：
 
 ```json
 {
@@ -44,8 +73,6 @@ npm test    # 期望全部通过
   }
 }
 ```
-
-重载 MCP 后 **新开 Agent 会话**，应看到 **4 个工具**。
 
 ## MCP 工具
 

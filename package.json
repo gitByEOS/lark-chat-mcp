@@ -4,6 +4,14 @@
   "license": "MIT",
   "type": "module",
   "description": "MCP server: sync Feishu IM with your CLI/AI conversation (1:1)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gitByEOS/lark-chat-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gitByEOS/lark-chat-mcp/issues"
+  },
+  "homepage": "https://github.com/gitByEOS/lark-chat-mcp#readme",
   "main": "server.mjs",
   "bin": {
     "lark-chat-mcp": "./server.mjs"
@@ -19,6 +27,12 @@
     "feishu",
     "chat"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.mjs",
     "test": "vitest run"
