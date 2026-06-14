@@ -6,12 +6,10 @@
   "description": "MCP server: sync Feishu IM with your CLI/AI conversation (1:1)",
   "main": "server.mjs",
   "bin": {
-    "lark-chat-mcp": "./server.mjs",
-    "lark-chat-cli": "./cli-bridge.mjs"
+    "lark-chat-mcp": "./server.mjs"
   },
   "files": [
     "server.mjs",
-    "cli-bridge.mjs",
     "lib/",
     "README.md"
   ],
@@ -23,8 +21,6 @@
   ],
   "scripts": {
     "start": "node server.mjs",
-    "cli-bridge": "node cli-bridge.mjs",
-    "test-proxy": "node tests/lark-test-proxy.mjs",
     "test": "vitest run"
   },
   "dependencies": {
